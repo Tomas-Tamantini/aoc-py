@@ -22,11 +22,11 @@ def tree_squares(
 ) -> set[_Square]:
     squares = set()
     total_pairs = len(tree_positions) * (len(tree_positions) - 1) // 2
-    steps = range(total_pairs)
+    pairs = combinations(tree_positions, 2)
     if progress_monitor:
-        steps = progress_monitor.track(steps)
+        pairs = progress_monitor.track(pairs, total_steps=total_pairs)
 
-    for _, (p1, p2) in zip(steps, combinations(tree_positions, 2)):
+    for p1, p2 in pairs:
         delta = p2 - p1
         p3 = Vector2D(p1.x - delta.y, p1.y + delta.x)
         p4 = Vector2D(p2.x - delta.y, p2.y + delta.x)

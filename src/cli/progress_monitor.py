@@ -29,8 +29,13 @@ class CLIProgressMonitor:
         bar = "█" * filled_length + "-" * (bar_length - filled_length)
         return f"[{bar}] {progress:.2f}% ({current_step}/{total_steps})"
 
-    def track(self, steps: Iterable[T]) -> Iterator[T]:
-        total_steps = len(steps) if hasattr(steps, "__len__") else None  # type: ignore
+    def track(
+        self, steps: Iterable[T], total_steps: Optional[int] = None
+    ) -> Iterator[T]:
+        if total_steps is None:
+            total_steps = (
+                len(steps) if hasattr(steps, "__len__") else None  # type: ignore
+            )
         resolution = 1 if total_steps is None else max(1, total_steps // 100)
         for i, step in enumerate(steps):
             if i % resolution == 0:

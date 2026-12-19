@@ -1,7 +1,7 @@
 import pytest
 
 from src.solutions.shared.parser.grid_parser import parse_grid
-from src.solutions.y2026.d03.logic.tree_squares import num_tree_squares
+from src.solutions.y2026.d03.logic.tree_squares import tree_squares
 
 
 @pytest.mark.parametrize(
@@ -56,11 +56,7 @@ def test_num_tree_squares(
 ):
     reader = input_reader(pattern)
     char_grid = parse_grid(reader)
-    assert (
-        num_tree_squares(char_grid.positions("#"), allow_rotated=False)
-        == expected_count_grid_aligned
-    )
-    assert (
-        num_tree_squares(char_grid.positions("#"), allow_rotated=True)
-        == expected_count_rotated
-    )
+    squares = tree_squares(char_grid.positions("#"))
+    assert len(squares) == expected_count_rotated
+    grid_aligned = {s for s in squares if s.is_grid_aligned()}
+    assert len(grid_aligned) == expected_count_grid_aligned

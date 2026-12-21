@@ -1,10 +1,10 @@
 from typing import Iterator
 
 from src.core.io_handler import InputReader
-from src.solutions.y2026.d06.logic.tangled_grid import TangledGrid
+from src.solutions.shared.graph import UndirectedGraph
 
 
-def _parse_tangled_grid_connections(
+def _parse_graph_edges(
     connection_str: str,
 ) -> Iterator[tuple[int, int]]:
     parts = connection_str.split("-")
@@ -14,10 +14,10 @@ def _parse_tangled_grid_connections(
         yield origin, destination
 
 
-def parse_tangled_grid(input_reader: InputReader) -> TangledGrid:
-    grid = TangledGrid()
+def parse_undirected_graph(input_reader: InputReader) -> UndirectedGraph:
+    graph = UndirectedGraph[int]()
     for line in input_reader.read_stripped_lines():
-        for connection in _parse_tangled_grid_connections(line):
-            grid.add_edge(*connection)
+        for edge in _parse_graph_edges(line):
+            graph.add_edge(*edge)
 
-    return grid
+    return graph

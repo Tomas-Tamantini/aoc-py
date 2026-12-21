@@ -1,8 +1,20 @@
 from src.core.io_handler import IOHandler
+from src.solutions.y2026.d07.logic.find_from_instructions import (
+    find_from_instructions,
+)
+from src.solutions.y2026.d07.logic.location_instructions_parser import (
+    parse_location_instructions,
+)
 
 
 def solve(io_handler: IOHandler) -> None:
     prob_id = 2026, 7
 
-    io_handler.write_result(*prob_id, part=1, result="not implemented")
+    instructions = list(
+        parse_location_instructions(io_handler.input_reader(*prob_id))
+    )
+    pos = find_from_instructions(
+        location_name="SHOVEL", instructions=instructions
+    )
+    io_handler.write_result(*prob_id, part=1, result=f"{pos.x},{pos.y}")
     io_handler.write_result(*prob_id, part=2, result="not implemented")

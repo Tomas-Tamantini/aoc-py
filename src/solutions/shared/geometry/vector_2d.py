@@ -54,3 +54,11 @@ class Vector2D:
             return Vector2D(0, self.y // abs(self.y))
         else:
             raise ValueError("Cannot normalize a zero vector")
+
+    def __mul__(self, other) -> "Vector2D":
+        if isinstance(other, int):
+            return Vector2D(self.x * other, self.y * other)
+        raise ValueError("Undefined vector multiplication")
+
+    def __rmul__(self, other) -> "Vector2D":
+        return self.__mul__(other)

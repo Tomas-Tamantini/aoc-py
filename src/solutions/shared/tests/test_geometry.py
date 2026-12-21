@@ -39,6 +39,11 @@ def test_vector_supports_integer_division():
     assert v // 3 == Vector2D(3, 5)
 
 
+def test_vector_supports_scalar_multiplication():
+    v = Vector2D(10, 15)
+    assert 2 * v == v * 2 == Vector2D(20, 30)
+
+
 def test_vectors_have_manhattan_size():
     assert Vector2D(2, -3).manhattan_size() == 5
 

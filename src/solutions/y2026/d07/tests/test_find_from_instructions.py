@@ -12,9 +12,8 @@ from src.solutions.y2026.d07.logic.location_instructions import (
 )
 
 
-@pytest.fixture
-def instructions() -> list[LocationInstruction]:
-    return [
+def test_find_from_instructions():
+    instructions: list[LocationInstruction] = [
         AtInstruction(location_name="A", position=Vector2D(10606, 13707)),
         OffsetInstruction(
             location_name="B", reference_name="A", offset=Vector2D(17, -161)
@@ -34,9 +33,35 @@ def instructions() -> list[LocationInstruction]:
             location_name="D", reference_a_name="E", reference_b_name="B"
         ),
     ]
+    positions = find_from_instructions(instructions)
+
+    assert positions["SHOVEL"] == Vector2D(10185, 13797)
 
 
-def test_find_from_instructions(instructions):
-    assert find_from_instructions(
-        location_name="SHOVEL", instructions=instructions
-    ) == Vector2D(10185, 13797)
+def test_find_from_instructions_with_duplicate_definitions():
+    instructions = [
+        AtInstruction(location_name="A", position=Vector2D(10, 20)),
+        OffsetInstruction(
+            location_name="A", reference_name="B", offset=Vector2D(2, -3)
+        ),
+        OffsetInstruction(
+            location_name="B", reference_name="C", offset=Vector2D(4, 5)
+        ),
+        AtInstruction(location_name="C", position=Vector2D(4, 18)),
+    ]
+
+    positions = find_from_instructions(instructions)
+
+    assert positions["A"] == Vector2D(10, 20)
+    assert positions["B"] == Vector2D(8, 23)
+    assert positions["C"] == Vector2D(4, 18)
+
+
+def test_find_from_instructions_rejects_inconsistent_definitions():
+    instructions = [
+        AtInstruction(location_name="A", position=Vector2D(10, 20)),
+        AtInstruction(location_name="A", position=Vector2D(11, 20)),
+    ]
+
+    with pytest.raises(ValueError, match="inconsistent"):
+        find_from_instructions(instructions)

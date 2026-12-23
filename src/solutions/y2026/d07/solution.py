@@ -13,8 +13,10 @@ def solve(io_handler: IOHandler) -> None:
     instructions = list(
         parse_location_instructions(io_handler.input_reader(*prob_id))
     )
-    pos = find_from_instructions(
-        location_name="SHOVEL", instructions=instructions
-    )
-    io_handler.write_result(*prob_id, part=1, result=f"{pos.x},{pos.y}")
-    io_handler.write_result(*prob_id, part=2, result="not implemented")
+    positions = find_from_instructions(instructions)
+
+    shovel = positions["SHOVEL"]
+    io_handler.write_result(*prob_id, part=1, result=f"{shovel.x},{shovel.y}")
+
+    barrel = positions["X"]
+    io_handler.write_result(*prob_id, part=2, result=f"{barrel.x},{barrel.y}")

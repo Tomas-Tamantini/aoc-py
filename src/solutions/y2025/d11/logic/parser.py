@@ -1,9 +1,12 @@
 from src.core.input_reader import InputReader
+from src.solutions.shared.parser import parse_key_value_pair
 
 
-def parse_adjacency_list(input_reader: InputReader) -> dict[str, tuple[str]]:
-    adjacencies = dict()
-    for line in input_reader.read_stripped_lines():
-        parts = line.split(":")
-        adjacencies[parts[0].strip()] = tuple(parts[1].split())
-    return adjacencies
+def parse_adjacency_list(
+    input_reader: InputReader,
+) -> dict[str, tuple[str, ...]]:
+    pairs = parse_key_value_pair(input_reader)
+    return {
+        origin: tuple(destinations.split())
+        for origin, destinations in pairs.items()
+    }

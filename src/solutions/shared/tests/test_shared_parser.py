@@ -1,7 +1,11 @@
 import pytest
 
 from src.solutions.shared.geometry import Vector2D
-from src.solutions.shared.parser import parse_csv, parse_grid
+from src.solutions.shared.parser import (
+    parse_csv,
+    parse_grid,
+    parse_key_value_pair,
+)
 
 
 def test_csv_parser_uses_comma_as_default_separator(input_reader):
@@ -58,3 +62,16 @@ def test_grid_parser_allows_mirroring_y_coords(reader):
     assert grid.symbol_at(Vector2D(0, 0)) == "O"
     assert grid.symbol_at(Vector2D(1, 0)) == "#"
     assert grid.symbol_at(Vector2D(0, 1)) == "."
+
+
+def test_key_value_pair_uses_colon_as_default_separator(input_reader):
+    input_text = "Name: Boss\nHit points: 123\n"
+    expected = {"Name": "Boss", "Hit points": "123"}
+
+    reader = input_reader(input_text)
+    result = parse_key_value_pair(reader)
+    assert result == expected
+
+    reader = input_reader(input_text.replace(":", "="))
+    result = parse_key_value_pair(reader, separator="=")
+    assert result == expected

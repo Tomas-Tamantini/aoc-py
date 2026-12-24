@@ -10,7 +10,13 @@ from src.solutions.y2026.d08.logic.password_params_parser import (
 def solve(io_handler: IOHandler) -> None:
     prob_id = 2026, 8
     params = parse_password_parameters(io_handler.input_reader(*prob_id))
-    password_p1 = anticryptographical_password(**params)
 
+    password_p1 = anticryptographical_password(**params)
     io_handler.write_result(*prob_id, part=1, result=password_p1)
-    io_handler.write_result(*prob_id, part=2, result="not implemented")
+
+    password_p2 = anticryptographical_password(
+        seed=params["seed"],
+        password_start=params["password_start"] + 100000000000000,
+        password_length=params["password_length"],
+    )
+    io_handler.write_result(*prob_id, part=2, result=password_p2)

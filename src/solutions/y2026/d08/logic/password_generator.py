@@ -1,23 +1,26 @@
-from typing import Iterator
+from math import floor, sqrt
 
 
-def _anticryptographical_passwords(seed: str) -> Iterator[str]:
-    password = seed
-    pointer = 0
-    length = 1
-    while True:
-        yield password
-        password += password[pointer : pointer + length][::-1]
-        pointer += 1
-        length += 1
+def _previous_idx(current_idx: int, len_seed: int) -> int:
+    delta = current_idx - len_seed - 1
+    aux_g = floor((-3 + sqrt(9 + 8 * delta)) / 2)
+    aux_t = (aux_g * aux_g + 3 * aux_g) // 2
+    return 2 * aux_g + 2 + aux_t - delta
+
+
+def _password_char_at(index: int, seed: str) -> str:
+    if index < len(seed):
+        return seed[index]
+    previous_idx = _previous_idx(index, len(seed))
+    return _password_char_at(previous_idx, seed)
 
 
 def anticryptographical_password(
     seed: str, password_start: int, password_length: int
 ) -> str:
-    index_start = password_start - 1
-    index_end = index_start + password_length
-    for password_p1 in _anticryptographical_passwords(seed):
-        if len(password_p1) >= index_end:
-            return password_p1[index_start:index_end]
-    return ""
+    return "".join(
+        _password_char_at(idx, seed=seed)
+        for idx in range(
+            password_start - 1, password_start - 1 + password_length
+        )
+    )
